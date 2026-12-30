@@ -3,7 +3,7 @@
  * Leave a value empty ("") and its link or button is not shown.
  */
 const contact = {
-  instagram: "", // full URL
+  instagram: "https://www.instagram.com/hybrid1.sa/", // full URL
   tiktok: "", // full URL
   x: "", // full URL
   whatsapp: "", // international format, e.g. 9665XXXXXXXX
