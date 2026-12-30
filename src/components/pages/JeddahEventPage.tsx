@@ -46,7 +46,7 @@ export function JeddahEventPage() {
           </div>
           {" "}
           <div className="regcard rv" id="regcard">
-            <form className="form" id="regform" noValidate>
+            <form className="form" id="regform" method="post" noValidate>
               <div className="k" style={{color:"#666"}}>{t("step_1_your_details")}</div>
               {" "}
               <div className="field">
@@ -67,7 +67,7 @@ export function JeddahEventPage() {
                 <input id="r-email" name="email" type="email" autoComplete="email" required />
               </div>
               {" "}
-              <div className="k" style={{color:"#666", margin:"36px 0 14px"}}>{t.rich("step_2_divisions_you_re", { t0: (c) => <span style={{color:"#999"}}>{c}</span> })}</div>
+              <div className="k" style={{color:"#666", margin:"36px 0 14px"}}>{t.rich("step_2_divisions_you_re", { t0: (c) => <span style={{color:"#666"}}>{c}</span> })}</div>
               {" "}
               <div className="chips" id="chips">
                 <button type="button" className="chip" aria-pressed="false" data-value="Men Singles">
@@ -109,9 +109,9 @@ export function JeddahEventPage() {
               {" "}
               <div className="err" id="regerr" role="alert" />
               {" "}
-              <button className="btn k2" type="submit" style={{marginTop:"20px", width:"100%", justifyContent:"center"}}>{t.rich("register_early", { t0: (c) => <span className="arrow">{c}</span> })}</button>
+              <button className="btn k2" type="submit" disabled style={{marginTop:"20px", width:"100%", justifyContent:"center"}}>{t.rich("register_early", { t0: (c) => <span className="arrow">{c}</span> })}</button>
               {" "}
-              <div className="k" style={{color:"#999", marginTop:"16px", textAlign:"center"}}>{t("no_payment_now_we_ll")}</div>
+              <div className="k" style={{color:"#666", marginTop:"16px", textAlign:"center"}}>{t("no_payment_now_we_ll")}</div>
             </form>
             {" "}
             <div className="done">

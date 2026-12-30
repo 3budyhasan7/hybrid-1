@@ -508,3 +508,8 @@ footer{padding-left:var(--g);padding-right:var(--gr);padding-block:80px 32px;bac
   .rise>span,.fade,.rv.pre{transform:none!important;opacity:1!important}
   .imgrv.pre{clip-path:none!important}
 }
+
+/* accessibility: readable labels on light, visible keyboard focus in forms */
+.light .field label{color:#666}
+.field input:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.done h3:focus{outline:none}

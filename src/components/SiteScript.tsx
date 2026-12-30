@@ -28,6 +28,10 @@ export function SiteScript() {
       pickCity: t("pickCity"),
       copied: t("copied"),
       sending: t("sending"),
+      badEmail: t("badEmail"),
+      badPhone: t("badPhone"),
+      badContact: t("badContact"),
+      timeout: t("timeout"),
       error: t("error"),
     });
   }, [t]);

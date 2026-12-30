@@ -110,23 +110,6 @@ export function PushEventPage() {
             </div>
             <span className="k">{t("men_doubles_women_doubles")}</span>
           </div>
-          {" "}
-          <div className="linkbox" style={{marginTop:"0"}}>
-            <a className="rv" href="#push">
-              <div>
-                <div className="k">{t("every_athlete_every_split")}</div>
-                <div className="disp h-m" style={{fontSize:"clamp(36px,4vw,54px)", marginTop:"10px"}}>{t("full_results")}</div>
-              </div>
-              <span className="sq">{t("text_3")}</span>
-            </a>
-            <a className="rv" href="#push">
-              <div>
-                <div className="k">{t("find_yourself")}</div>
-                <div className="disp" style={{fontSize:"clamp(36px,4vw,54px)", marginTop:"10px"}}>{t("all_photos")}</div>
-              </div>
-              <span className="sq">{t("text_3")}</span>
-            </a>
-          </div>
         </div>
       </div>
       {" "}

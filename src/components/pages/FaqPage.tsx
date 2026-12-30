@@ -1,6 +1,7 @@
 // Page: #faq
 // Markup and class names match the approved design. All text lives in messages/<locale>.json under "faqPage".
 import { useTranslations } from "next-intl";
+import { emailUrl, whatsappUrl } from "@/lib/contact";
 
 export function FaqPage() {
   const t = useTranslations("faqPage");
@@ -130,7 +131,10 @@ export function FaqPage() {
             <div className="k">{t("still_have_questions")}</div>
             <div className="disp h-m" style={{marginTop:"14px"}}>{t("talk_to_us")}</div>
           </div>
-          <div style={{display:"flex", gap:"14px", flexWrap:"wrap"}}>{t.rich("whatsapp_email", { t1: (c) => <span className="arrow">{c}</span>, t0: (c) => <span className="btn w">{c}</span>, t3: (c) => <span>{c}</span>, t2: (c) => <span className="btn ghost">{c}</span> })}</div>
+          <div style={{display:"flex", gap:"14px", flexWrap:"wrap"}}>
+            {whatsappUrl && <a className="btn w" href={whatsappUrl} target="_blank" rel="noopener noreferrer">{t("whatsapp")} <span className="arrow"></span></a>}
+            {emailUrl && <a className="btn ghost" href={emailUrl}><span>{t("email")}</span></a>}
+          </div>
         </div>
       </div>
     </section>

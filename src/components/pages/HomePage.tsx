@@ -2,6 +2,10 @@
 // Markup and class names match the approved design. All text lives in messages/<locale>.json under "homePage".
 import { useTranslations } from "next-intl";
 
+// Switch on once the real ambassadors and crews (and their consent) are in place.
+const SHOW_AMBASSADORS: boolean = false;
+const SHOW_CREWS: boolean = false;
+
 export function HomePage() {
   const t = useTranslations("homePage");
   return (
@@ -157,7 +161,8 @@ export function HomePage() {
         </div>
       </div>
       {" "}
-      <div className="band dark" id="ambassadors" hidden style={{borderTop:"1px solid var(--line)"} as React.CSSProperties}>
+      {SHOW_AMBASSADORS && (
+      <div className="band dark" id="ambassadors" style={{borderTop:"1px solid var(--line)"} as React.CSSProperties}>
         <div className="wrap">
           <div className="shead rv">
             <div>
@@ -301,8 +306,10 @@ export function HomePage() {
           </div>
         </div>
       </div>
+      )}
       {" "}
-      <div className="band dark" id="crews" hidden style={{borderTop:"1px solid var(--line)"} as React.CSSProperties}>
+      {SHOW_CREWS && (
+      <div className="band dark" id="crews" style={{borderTop:"1px solid var(--line)"} as React.CSSProperties}>
         <div className="wrap">
           <div className="shead rv">
             <div>
@@ -405,6 +412,7 @@ export function HomePage() {
           </div>
         </div>
       </div>
+      )}
       {" "}
       {" "}
       <div className="band light" style={{paddingBlock:"64px"}}>

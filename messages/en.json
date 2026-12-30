@@ -20,7 +20,9 @@
     "partners_race_with_us": "<t0>Partners</t0><t1>Race with us</t1>",
     "faq_help": "<t0>FAQ</t0><t1>Help</t1>",
     "join_the_waitlist": "Join the waitlist <t0></t0>",
-    "instagram_tiktok_x": "Instagram · TikTok · X"
+    "instagram": "Instagram",
+    "tiktok": "TikTok",
+    "x": "X"
   },
   "ambassadorModal": {
     "close": "Close",
@@ -76,7 +78,7 @@
     "rixos_obhur_jeddah": "Rixos Obhur · Jeddah",
     "date_12_sep_2026": "<t0>Date</t0><t1>12 Sep 2026</t1>",
     "jeddah_corniche_mosque_by_the": "Jeddah corniche mosque by the Red Sea",
-    "n03_registration_open": "<t0>03</t0><t1><t2></t2>Registration open</t1>",
+    "n03_registration_open": "<t0>03</t0><t1><t2></t2>Early registration open</t1>",
     "hybrid_one_jeddah": "Hybrid One Jeddah",
     "next_event_season_01_race": "Next event · Season 01, Race 01",
     "register_early": "Register early <t0></t0>",
@@ -153,7 +155,7 @@
     "n1": "1",
     "hybrid_one": "Hybrid One",
     "jeddah_riyadh_dammam_khobar_scroll": "Jeddah · Riyadh · Dammam · Khobar — scroll ↓",
-    "open_registration_live_city_01": "<t0><t1></t1>Open · Registration live</t0><t2>City 01 / 04</t2>",
+    "open_registration_live_city_01": "<t0><t1></t1>Early registration open</t0><t2>City 01 / 04</t2>",
     "jeddah": "Jeddah.",
     "bride_of_the_red_sea": "Bride of the Red Sea.",
     "register_for_jeddah": "Register for Jeddah <t0></t0>",
@@ -172,7 +174,7 @@
     "hybrid_one_bahar": "Hybrid One Bahar",
     "n03_next": "03 · Next",
     "hybrid_one_jeddah": "Hybrid One Jeddah",
-    "registration_open": "<t0></t0>Registration open",
+    "registration_open": "<t0></t0>Early registration open",
     "register": "Register <t0></t0>",
     "locked_date_tba": "Locked · Date TBA",
     "city_02_04": "City 02 / 04",
@@ -194,7 +196,7 @@
     "the_story_so_far": "<t0><t1>The story</t1></t0><t2><t3>so far.</t3></t2>",
     "every_event_every_finish_line": "Every event, every finish line.",
     "next_up": "<t0><t1></t1><t2></t2><t3></t3></t0>Next up",
-    "registration_open": "<t0></t0>Registration open",
+    "registration_open": "<t0></t0>Early registration open",
     "hybrid_one_jeddah": "Hybrid One Jeddah",
     "season_01_race_01_bride": "Season 01 · Race 01 · Bride of the Red Sea",
     "register_early": "Register early <t0></t0>",
@@ -309,11 +311,11 @@
     "all_photos": "All photos",
     "next_event": "Next event",
     "hybrid_one_jeddah": "Hybrid One Jeddah →",
-    "registration_open": "<t0></t0>Registration open"
+    "registration_open": "<t0></t0>Early registration open"
   },
   "jeddahEventPage": {
     "all_events": "← All events",
-    "next_event_registration_open": "<t0><t1></t1>Next event · Registration open</t0>",
+    "next_event_registration_open": "<t0><t1></t1>Next event · Early registration open</t0>",
     "hybrid_one_jeddah": "<t0><t1>Hybrid One</t1></t0><t2><t3>Jeddah</t3></t2>",
     "season_01_race_01_date": "Season 01 · Race 01 · Date and venue announced soon",
     "register_your_name_now": "Register your name now.",
@@ -381,13 +383,14 @@
     "is_it_for_beginners": "Is it for beginners?<t0></t0>",
     "yes_first_timers_and_elite": "Yes. First-timers and elite athletes race on the same floor.",
     "is_there_an_age_limit": "Is there an age limit?<t0></t0>",
-    "age_requirements_are_listed_on": "Age requirements are listed on each event page.",
+    "age_requirements_are_listed_on": "Age requirements are announced with each event's registration.",
     "refunds": "Refunds",
     "can_i_get_a_refund": "Can I get a refund?<t0></t0>",
     "the_refund_policy_is_shared": "The refund policy is shared with each event's registration.",
     "still_have_questions": "Still have questions?",
     "talk_to_us": "Talk to us.",
-    "whatsapp_email": "<t0>WhatsApp <t1></t1></t0><t2><t3>Email</t3></t2>"
+    "whatsapp": "WhatsApp",
+    "email": "Email"
   },
   "joinPage": {
     "waitlist": "<t0><t1></t1><t2></t2><t3></t3></t0>Waitlist",
@@ -405,7 +408,7 @@
     "join_the_waitlist": "Join the waitlist <t0></t0>",
     "text_2": "✓",
     "you_re_in": "You're in.",
-    "your_discount_will_be_sent": "Your discount will be sent to you when registration opens. Keep an eye on your inbox.",
+    "your_discount_will_be_sent": "We'll send your discount to the email or WhatsApp you gave us when registration opens.",
     "back_home": "<t0>Back home</t0>"
   },
   "footer": {
@@ -426,7 +429,7 @@
     "n2026_hybrid_one_made_in": "<t0>© 2026 Hybrid One</t0><t1>Made in Saudi Arabia</t1>"
   },
   "meta": {
-    "title": "Hybrid One",
+    "title": "Hybrid One | Hybrid races in Saudi Arabia",
     "description": "7 races · 4 cities · 1 Hybrid One. Jeddah · Riyadh · Dammam · Khobar."
   },
   "langSwitch": {
@@ -442,6 +445,14 @@
     "pickCity": "Pick your city.",
     "copied": "Copied",
     "sending": "Sending…",
-    "error": "Something went wrong. Please try again."
+    "error": "Something went wrong. Please try again.",
+    "badEmail": "Please check your email address.",
+    "badPhone": "Enter a Saudi mobile number, like 5X XXX XXXX.",
+    "badContact": "Enter a valid email or WhatsApp number (with country code if it is not Saudi).",
+    "timeout": "This is taking too long. Check your connection and try again."
+  },
+  "notFound": {
+    "text": "We couldn't find this page.",
+    "home": "Back home"
   }
 }

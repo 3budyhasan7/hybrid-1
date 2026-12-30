@@ -119,7 +119,7 @@ export function SeasonPage() {
           <h2 className="disp">{t("riyadh")}</h2>
           <div>
             <div className="tag">{t("the_capital_is_next")}</div>
-            <a className="k" href="#join" data-go="join" style={{display:"block", marginTop:"12px", color:"#bbb"}}>{t("notify_me_when_it_unlocks")}</a>
+            <a className="k" href="#join" data-go="join" data-city="Riyadh" style={{display:"block", marginTop:"12px", color:"#bbb"}}>{t("notify_me_when_it_unlocks")}</a>
           </div>
         </div>
       </div>
@@ -145,7 +145,7 @@ export function SeasonPage() {
           <h2 className="disp">{t("dammam")}</h2>
           <div>
             <div className="tag">{t("the_east_is_calling")}</div>
-            <a className="k" href="#join" data-go="join" style={{display:"block", marginTop:"12px", color:"#bbb"}}>{t("notify_me_when_it_unlocks")}</a>
+            <a className="k" href="#join" data-go="join" data-city="Dammam" style={{display:"block", marginTop:"12px", color:"#bbb"}}>{t("notify_me_when_it_unlocks")}</a>
           </div>
         </div>
       </div>
@@ -171,7 +171,7 @@ export function SeasonPage() {
           <h2 className="disp">{t("khobar")}</h2>
           <div>
             <div className="tag">{t("one_more_stop")}</div>
-            <a className="k" href="#join" data-go="join" style={{display:"block", marginTop:"12px", color:"#bbb"}}>{t("notify_me_when_it_unlocks")}</a>
+            <a className="k" href="#join" data-go="join" data-city="Khobar" style={{display:"block", marginTop:"12px", color:"#bbb"}}>{t("notify_me_when_it_unlocks")}</a>
           </div>
         </div>
       </div>

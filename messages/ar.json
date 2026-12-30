@@ -20,7 +20,9 @@
     "partners_race_with_us": "<t0>الشركاء</t0><t1>تسابق معنا</t1>",
     "faq_help": "<t0>الأسئلة</t0><t1>مساعدة</t1>",
     "join_the_waitlist": "انضم لقائمة الانتظار <t0></t0>",
-    "instagram_tiktok_x": "Instagram · TikTok · X"
+    "instagram": "Instagram",
+    "tiktok": "TikTok",
+    "x": "X"
   },
   "ambassadorModal": {
     "close": "إغلاق",
@@ -76,7 +78,7 @@
     "rixos_obhur_jeddah": "ريكسوس أبحر · جدة",
     "date_12_sep_2026": "<t0>التاريخ</t0><t1>12 سبتمبر 2026</t1>",
     "jeddah_corniche_mosque_by_the": "مسجد على كورنيش جدة بجانب البحر الأحمر",
-    "n03_registration_open": "<t0>03</t0><t1><t2></t2>التسجيل مفتوح</t1>",
+    "n03_registration_open": "<t0>03</t0><t1><t2></t2>التسجيل المبكر مفتوح</t1>",
     "hybrid_one_jeddah": "Hybrid One جدة",
     "next_event_season_01_race": "الفعالية القادمة · الموسم 01، السباق 01",
     "register_early": "سجّل مبكراً <t0></t0>",
@@ -153,7 +155,7 @@
     "n1": "1",
     "hybrid_one": "Hybrid One",
     "jeddah_riyadh_dammam_khobar_scroll": "جدة · الرياض · الدمام · الخبر — مرّر ↓",
-    "open_registration_live_city_01": "<t0><t1></t1>مفتوح · التسجيل متاح</t0><t2>المدينة 01 / 04</t2>",
+    "open_registration_live_city_01": "<t0><t1></t1>التسجيل المبكر مفتوح</t0><t2>المدينة 01 / 04</t2>",
     "jeddah": "جدة.",
     "bride_of_the_red_sea": "عروس البحر الأحمر.",
     "register_for_jeddah": "سجّل في جدة <t0></t0>",
@@ -172,7 +174,7 @@
     "hybrid_one_bahar": "Hybrid One بحر",
     "n03_next": "03 · القادم",
     "hybrid_one_jeddah": "Hybrid One جدة",
-    "registration_open": "<t0></t0>التسجيل مفتوح",
+    "registration_open": "<t0></t0>التسجيل المبكر مفتوح",
     "register": "سجّل <t0></t0>",
     "locked_date_tba": "مقفلة · الموعد يُعلن لاحقاً",
     "city_02_04": "المدينة 02 / 04",
@@ -194,7 +196,7 @@
     "the_story_so_far": "<t0><t1>حكايتنا</t1></t0><t2><t3>حتى الآن.</t3></t2>",
     "every_event_every_finish_line": "كل فعالية، كل خط نهاية.",
     "next_up": "<t0><t1></t1><t2></t2><t3></t3></t0>القادم",
-    "registration_open": "<t0></t0>التسجيل مفتوح",
+    "registration_open": "<t0></t0>التسجيل المبكر مفتوح",
     "hybrid_one_jeddah": "Hybrid One جدة",
     "season_01_race_01_bride": "الموسم 01 · السباق 01 · عروس البحر الأحمر",
     "register_early": "سجّل مبكراً <t0></t0>",
@@ -309,11 +311,11 @@
     "all_photos": "كل الصور",
     "next_event": "الفعالية التالية",
     "hybrid_one_jeddah": "Hybrid One جدة ←",
-    "registration_open": "<t0></t0>التسجيل مفتوح"
+    "registration_open": "<t0></t0>التسجيل المبكر مفتوح"
   },
   "jeddahEventPage": {
     "all_events": "→ كل الفعاليات",
-    "next_event_registration_open": "<t0><t1></t1>الفعالية القادمة · التسجيل مفتوح</t0>",
+    "next_event_registration_open": "<t0><t1></t1>الفعالية القادمة · التسجيل المبكر مفتوح</t0>",
     "hybrid_one_jeddah": "<t0><t1>Hybrid One</t1></t0><t2><t3>جدة</t3></t2>",
     "season_01_race_01_date": "الموسم 01 · السباق 01 · الموعد والمكان يُعلنان قريباً",
     "register_your_name_now": "سجّل اسمك الحين.",
@@ -381,13 +383,14 @@
     "is_it_for_beginners": "هل يناسب المبتدئين؟<t0></t0>",
     "yes_first_timers_and_elite": "أكيد. المبتدئين والمحترفين يتسابقون على نفس الأرض.",
     "is_there_an_age_limit": "فيه حد للعمر؟<t0></t0>",
-    "age_requirements_are_listed_on": "شروط العمر موضّحة في صفحة كل فعالية.",
+    "age_requirements_are_listed_on": "شروط العمر تنشر مع تسجيل كل فعالية.",
     "refunds": "الاسترداد",
     "can_i_get_a_refund": "أقدر أسترد فلوسي؟<t0></t0>",
     "the_refund_policy_is_shared": "سياسة الاسترداد تنشر مع تسجيل كل فعالية.",
     "still_have_questions": "عندك أسئلة ثانية؟",
     "talk_to_us": "كلّمنا.",
-    "whatsapp_email": "<t0>واتساب <t1></t1></t0><t2><t3>البريد</t3></t2>"
+    "whatsapp": "واتساب",
+    "email": "البريد"
   },
   "joinPage": {
     "waitlist": "<t0><t1></t1><t2></t2><t3></t3></t0>قائمة الانتظار",
@@ -405,7 +408,7 @@
     "join_the_waitlist": "انضم لقائمة الانتظار <t0></t0>",
     "text_2": "✓",
     "you_re_in": "تم تسجيلك.",
-    "your_discount_will_be_sent": "بنرسل لك خصمك لما يفتح التسجيل. تابع بريدك.",
+    "your_discount_will_be_sent": "بنرسل لك خصمك على البريد أو الواتساب اللي كتبته لما يفتح التسجيل.",
     "back_home": "<t0>الرجوع للرئيسية</t0>"
   },
   "footer": {
@@ -426,7 +429,7 @@
     "n2026_hybrid_one_made_in": "<t0>⁦© 2026 Hybrid One⁩</t0><t1>صُنع في السعودية</t1>"
   },
   "meta": {
-    "title": "Hybrid One",
+    "title": "Hybrid One | سباقات هايبرد في السعودية",
     "description": "7 سباقات · 4 مدن · 1 Hybrid One. جدة · الرياض · الدمام · الخبر."
   },
   "langSwitch": {
@@ -442,6 +445,14 @@
     "pickCity": "اختر مدينتك.",
     "copied": "تم النسخ",
     "sending": "جاري الإرسال…",
-    "error": "صار خطأ. حاول مرة ثانية."
+    "error": "صار خطأ. حاول مرة ثانية.",
+    "badEmail": "تأكد من بريدك الإلكتروني.",
+    "badPhone": "اكتب رقم جوال سعودي، مثل 5X XXX XXXX.",
+    "badContact": "اكتب بريد صحيح أو رقم واتساب صحيح (مع مفتاح الدولة إذا مو سعودي).",
+    "timeout": "الإرسال طوّل. تأكد من اتصالك وحاول مرة ثانية."
+  },
+  "notFound": {
+    "text": "ما لقينا هالصفحة.",
+    "home": "الرجوع للرئيسية"
   }
 }

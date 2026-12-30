@@ -23,7 +23,7 @@ export function JoinPage() {
               </div>
             </div>
             {" "}
-            <form className="form fade" id="jform" noValidate style={{marginTop:"22px"}}>
+            <form className="form fade" id="jform" method="post" noValidate style={{marginTop:"22px"}}>
               <div className="field">
                 <label htmlFor="j-name">{t("full_name")}</label>
                 <input id="j-name" autoComplete="name" required name="name" />
@@ -46,7 +46,7 @@ export function JoinPage() {
               <div className="err" id="jerr" role="alert" style={{color:"#ff8a8a"}} />
               {" "}
               <div>
-                <button className="btn w" type="submit" style={{marginTop:"20px"}}>{t.rich("join_the_waitlist", { t0: (c) => <span className="arrow">{c}</span> })}</button>
+                <button className="btn w" type="submit" disabled style={{marginTop:"20px"}}>{t.rich("join_the_waitlist", { t0: (c) => <span className="arrow">{c}</span> })}</button>
               </div>
             </form>
             {" "}

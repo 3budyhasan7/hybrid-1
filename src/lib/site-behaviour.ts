@@ -12,6 +12,10 @@ export interface SiteMessages {
   pickCity: string;
   copied: string;
   sending: string;
+  badEmail: string;
+  badPhone: string;
+  badContact: string;
+  timeout: string;
   error: string;
 }
 
@@ -24,7 +28,7 @@ export function initSite(i18n: SiteMessages) {
   const nav=document.getElementById('nav'), wipe=document.getElementById('wipe');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lightTop=new Set(['concept','faq']);
-  let cur=null, busy=false;
+  let cur=null, busy=false, target=null;
 
   function show(name,instant){
     if(!names.includes(name)) name='home';
@@ -43,17 +47,24 @@ export function initSite(i18n: SiteMessages) {
     closeMenu();
     if(busy) return;
     if(name===cur){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});return;}
-    if(reduce){show(name);history.replaceState(null,'','#'+name);return;}
+    target=name; history.pushState(null,'','#'+name);
+    if(reduce){show(name);return;}
     busy=true;
     wipe.classList.remove('go'); void wipe.offsetWidth; wipe.classList.add('go');
-    setTimeout(()=>{show(name);try{history.replaceState(null,'','#'+name)}catch(e){location.hash=name}},560);
+    setTimeout(()=>show(target),560);
     setTimeout(()=>{wipe.classList.remove('go');busy=false},1250);
   }
   document.addEventListener('click',e=>{
     const a=e.target.closest('[data-go]'); if(!a) return;
-    e.preventDefault(); go(a.dataset.go);
+    e.preventDefault();
+    if(a.dataset.city) pickCity(a.dataset.city);
+    go(a.dataset.go);
   });
-  window.addEventListener('hashchange',()=>{const h=location.hash.slice(1); if(names.includes(h)&&h!==cur) go(h)});
+  // browser back/forward (and typed hashes): show that page without adding another history entry
+  window.addEventListener('popstate',()=>{
+    const h=location.hash.slice(1)||'home'; if(!names.includes(h)) return;
+    closeMenu(); target=h; if(!busy&&h!==cur) show(h);
+  });
 
   // in-page scroll links
   function smoothTo(id){const el=document.getElementById(id); if(el) window.scrollTo({top:el.getBoundingClientRect().top+scrollY-60,behavior:reduce?'auto':'smooth'})}
@@ -130,28 +141,41 @@ export function initSite(i18n: SiteMessages) {
 
   // chips
   document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true')));
-  document.querySelectorAll('.cchip').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('.cchip').forEach(x=>x.setAttribute('aria-pressed',x===c))}));
+  function pickCity(v){document.querySelectorAll('.cchip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.value===v))}
+  document.querySelectorAll('.cchip').forEach(c=>c.addEventListener('click',()=>pickCity(c.dataset.value)));
+
+  const isEmail=v=>/^\S+@\S+\.\S+$/.test(v);
+  // Arabic/Persian digits to 0-9, drop spaces and punctuation, 00 prefix to +
+  const digits=v=>v.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-0x660).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-0x6F0).replace(/[\s().\-\u200e\u200f\u202a-\u202e]/g,'').replace(/^00/,'+');
+  // Saudi mobile as +9665XXXXXXXX, or '' if it is not one
+  const saudi=v=>{const m=digits(v).match(/^(?:\+?9660?|0)?(5\d{8})$/);return m?'+966'+m[1]:''};
+  // Saudi mobile, or any number written with its country code
+  const anyPhone=v=>saudi(v)||(/^\+[1-9]\d{7,14}$/.test(digits(v))&&!digits(v).startsWith('+966')?digits(v):'');
 
   // forms: validate, send to Formspree in the background, then show the confirmation
-  function wire(formId,cardId,errId,extra,payload){
+  function wire(formId,cardId,errId,check,extra,payload){
     const f=document.getElementById(formId), card=document.getElementById(cardId), err=document.getElementById(errId);
     const submit=f.querySelector('[type="submit"]');
+    submit.disabled=false; // rendered disabled until this script is ready
     f.addEventListener('submit',async e=>{
       e.preventDefault();
       if(f.dataset.busy) return;
-      const bad=[...f.querySelectorAll('[required]')].find(i=>!i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value)));
+      const bad=[...f.querySelectorAll('[required]')].find(i=>!i.value.trim());
       if(bad){err.textContent=i18n.fillIn(bad.closest('.field').querySelector('label').textContent.toLowerCase());bad.focus();return}
+      const wrong=check(f);
+      if(wrong){err.textContent=wrong[1];wrong[0].focus();return}
       if(extra){const m=extra();if(m){err.textContent=m;return}}
       err.textContent=i18n.sending; f.dataset.busy='1'; submit.disabled=true; submit.style.opacity='.6';
       try{
         // Formspree: JSON in, JSON out — the page never reloads or redirects.
-        const res=await fetch(i18n.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+        const res=await fetch(i18n.formEndpoint,{method:'POST',signal:AbortSignal.timeout(15000),headers:{'Content-Type':'application/json','Accept':'application/json'},
           body:JSON.stringify({...payload(f),'Language':locale==='ar'?'Arabic':'English'})});
         const data=await res.json().catch(()=>({}));
         if(!res.ok||data.ok===false||data.errors) throw new Error((data.errors||[]).map(x=>x.message).join(', '));
         err.textContent=''; card.classList.add('sent');
-      }catch(_){
-        err.textContent=i18n.error;
+        const h=card.querySelector('.done h3'); h.tabIndex=-1; h.focus();
+      }catch(x){
+        err.textContent=x.name==='TimeoutError'?i18n.timeout:i18n.error;
       }finally{
         delete f.dataset.busy; submit.disabled=false; submit.style.opacity='';
       }
@@ -159,18 +183,20 @@ export function initSite(i18n: SiteMessages) {
     const r=card.querySelector('[data-reset]'); if(r) r.addEventListener('click',()=>{f.reset();card.classList.remove('sent');document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'))});
   }
   wire('regform','regcard','regerr',
+    f=>!saudi(f.elements.phone.value)?[f.elements.phone,i18n.badPhone]:!isEmail(f.elements.email.value.trim())?[f.elements.email,i18n.badEmail]:null,
     ()=>document.querySelector('.chip[aria-pressed="true"]')?'':i18n.pickDivision,
     f=>({
       _subject:'Hybrid One Jeddah — early registration',
       'Form':'Jeddah early registration',
       'Full name':f.elements.name.value.trim(),
-      'Mobile':'+966 '+f.elements.phone.value.trim().replace(/^(\+?966|0)/,'').trim(),
+      'Mobile':saudi(f.elements.phone.value),
       email:f.elements.email.value.trim(),
       'Divisions':[...document.querySelectorAll('.chip[aria-pressed="true"]')].map(c=>c.dataset.value).join(', ')}));
   const cm2=document.getElementById('copymail'); if(cm2) cm2.addEventListener('click',()=>{const t=document.getElementById('pmail').textContent; const ok=()=>{document.getElementById('copied').textContent=i18n.copied}; if(navigator.clipboard) navigator.clipboard.writeText(t).then(ok).catch(()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('pmail'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}); });
   wire('jform','jcard','jerr',
+    f=>{const c=f.elements.contact,v=c.value.trim();return (v.includes('@')?isEmail(v):anyPhone(v))?null:[c,i18n.badContact]},
     ()=>document.querySelector('.cchip[aria-pressed="true"]')?'':i18n.pickCity,
-    f=>{const contact=f.elements.contact.value.trim();return {
+    f=>{const raw=f.elements.contact.value.trim(), contact=raw.includes('@')?raw:anyPhone(raw);return {
       _subject:'Hybrid One — waitlist',
       'Form':'Waitlist',
       'Full name':f.elements.name.value.trim(),
